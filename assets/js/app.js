@@ -93,6 +93,21 @@ showOnUI(movieArray);
 function onMovieAdd(event) {
   event.preventDefault();
 
+  if (
+    !movieName.value.trim() ||
+    !movieImg.value.trim() ||
+    !movieDescription.value.trim() ||
+    !movieRating.value.trim()
+  ) {
+    Swal.fire({
+      title: "Ooops!!!",
+      text: "Please fill in all the required fields.",
+      icon: "warning",
+      timer: 2000,
+    });
+    return;
+  }
+
   let newMovie = {
     id: crypto.randomUUID(),
     original_title: movieName.value.trim(),
@@ -171,6 +186,21 @@ function editMovie(ele) {
 
 function onUpdateClick(event) {
   let updateId = localStorage.getItem("editId");
+
+  if (
+    !movieName.value.trim() ||
+    !movieImg.value.trim() ||
+    !movieDescription.value.trim() ||
+    !movieRating.value.trim()
+  ) {
+    Swal.fire({
+      title: "Ooops!!!",
+      text: "Please fill in all the required fields.",
+      icon: "warning",
+      timer: 2000,
+    });
+    return;
+  }
 
   let updatedObj = {
     id: updateId,

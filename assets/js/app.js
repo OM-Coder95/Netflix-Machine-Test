@@ -11,6 +11,8 @@ const movieName = document.getElementById("movieName");
 const movieImg = document.getElementById("movieImg");
 const movieDescription = document.getElementById("movieDescription");
 const movieRating = document.getElementById("movieRating");
+const submitBtn = document.getElementById("submitBtn");
+const updateBtn = document.getElementById("updateBtn");
 
 // Database
 
@@ -73,7 +75,7 @@ function showOnUI(arr) {
                     </div>
 
                     <div class="card-footer d-flex justify-content-between">
-                        <button class="btn btn-sm net-pri-btn">Edit</button>
+                        <button onclick="editMovie(this)" class="btn btn-sm net-pri-btn">Edit</button>
                         <button class="btn btn-sm net-sec-btn">Remove</button>
                     </div>
                 </div>
@@ -131,7 +133,7 @@ function onMovieAdd(event) {
                     </div>
 
                     <div class="card-footer d-flex justify-content-between">
-                        <button class="btn btn-sm net-pri-btn">Edit</button>
+                        <button onclick="editMovie(this)" class="btn btn-sm net-pri-btn">Edit</button>
                         <button class="btn btn-sm net-sec-btn">Remove</button>
                     </div>
                 </div>
@@ -139,6 +141,23 @@ function onMovieAdd(event) {
   movieContainer.prepend(div);
   showhideMovieModal();
   form.reset();
+}
+
+// edit Movie
+
+function editMovie(ele) {
+  showhideMovieModal();
+  let editId = ele.closest(".movieCard").id;
+  localStorage.setItem("editId", editId);
+  let editObj = movieArray.find((ele) => String(ele.id) === editId);
+
+  movieName.value = editObj.original_title;
+  movieImg.value = editObj.poster_path;
+  movieDescription.value = editObj.overview;
+  movieRating.value = editObj.vote_average;
+
+  submitBtn.classList.add("d-none")
+  updateBtn.classList.remove("d-none")
 }
 
 showHideMovieModalBtn.addEventListener("click", showhideMovieModal);

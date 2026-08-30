@@ -76,7 +76,7 @@ function showOnUI(arr) {
 
                     <div class="card-footer d-flex justify-content-between">
                         <button onclick="editMovie(this)" class="btn btn-sm net-pri-btn">Edit</button>
-                        <button class="btn btn-sm net-sec-btn">Remove</button>
+                        <button onclick="removeMovie(this)" class="btn btn-sm net-sec-btn">Remove</button>
                     </div>
                 </div>
             </div>
@@ -134,13 +134,20 @@ function onMovieAdd(event) {
 
                     <div class="card-footer d-flex justify-content-between">
                         <button onclick="editMovie(this)" class="btn btn-sm net-pri-btn">Edit</button>
-                        <button class="btn btn-sm net-sec-btn">Remove</button>
+                        <button onclick="removeMovie(this)" class="btn btn-sm net-sec-btn">Remove</button>
                     </div>
                 </div>
   `;
   movieContainer.prepend(div);
   showhideMovieModal();
   form.reset();
+
+  Swal.fire({
+    title: "Created!",
+    text: "Movie Card has been Created Successfully.",
+    icon: "success",
+    timer: 2000,
+  });
 }
 
 // edit Movie
@@ -203,15 +210,56 @@ function onUpdateClick(event) {
 
                     <div class="card-footer d-flex justify-content-between">
                         <button onclick="editMovie(this)" class="btn btn-sm net-pri-btn">Edit</button>
-                        <button class="btn btn-sm net-sec-btn">Remove</button>
+                        <button onclick="removeMovie(this)" class="btn btn-sm net-sec-btn">Remove</button>
                     </div>
                 </div>
   `;
 
   updateBtn.classList.add("d-none");
   submitBtn.classList.remove("d-none");
+  localStorage.removeItem("editId");
   showhideMovieModal();
   form.reset();
+
+  Swal.fire({
+    title: "Updated!",
+    text: "Movie Card has been Updated Successfully.",
+    icon: "success",
+    timer: 2000,
+  });
+}
+
+// Remove Movie
+
+function removeMovie(ele) {
+  let removeId = ele.closest(".movieCard").id;
+
+  Swal.fire({
+    title: "Are you sure?",
+    text: "You want to delete this Movie Card!",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#3085d6",
+    cancelButtonColor: "#d33",
+    confirmButtonText: "Yes, delete it!",
+  }).then((result) => {
+    if (result.isConfirmed) {
+      let getIndex = movieArray.findIndex((ele) => String(ele.id) === removeId);
+      if (getIndex === -1) return;
+
+      movieArray.splice(getIndex, 1);
+      saveDataLS();
+
+      ele.closest(".movieCard").parentElement.remove();
+
+      Swal.fire({
+        title: "Deleted!",
+        text: "Movie Card has been deleted Successfully.",
+        icon: "success",
+        timer: 2000,
+      });
+    }
+  });
 }
 
 showHideMovieModalBtn.addEventListener("click", showhideMovieModal);

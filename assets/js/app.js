@@ -6,6 +6,11 @@ const movieModal = document.getElementById("movieModal");
 const movieModalCloseIcon = document.getElementById("movieModalCloseIcon");
 const movieModalCloseBtn = document.getElementById("movieModalCloseBtn");
 const movieContainer = document.getElementById("movieContainer");
+const form = document.getElementById("form");
+const movieName = document.getElementById("movieName");
+const movieImg = document.getElementById("movieImg");
+const movieDescription = document.getElementById("movieDescription");
+const movieRating = document.getElementById("movieRating");
 
 // Database
 
@@ -14,6 +19,19 @@ let jsonArr = localStorage.getItem("movieArray");
 let movieArray = jsonArr ? JSON.parse(jsonArr) : [];
 
 // functions
+
+// SaveData
+
+function saveDataLS() {
+  localStorage.setItem("movieArray", JSON.stringify(movieArray));
+}
+
+// Show Hide Movie Modal & backdrop
+
+function showhideMovieModal() {
+  backdrop.classList.toggle("active");
+  movieModal.classList.toggle("active");
+}
 
 // Rating
 
@@ -68,13 +86,63 @@ function showOnUI(arr) {
 
 showOnUI(movieArray);
 
-// Show Hide Movie Modal & backdrop
-function showhideMovieModal() {
-  backdrop.classList.toggle("active");
-  movieModal.classList.toggle("active");
+// Create
+
+function onMovieAdd(event) {
+  event.preventDefault();
+
+  let newMovie = {
+    id: crypto.randomUUID(),
+    original_title: movieName.value.trim(),
+    poster_path: movieImg.value.trim(),
+    overview: movieDescription.value.trim(),
+    vote_average: movieRating.value,
+  };
+
+  movieArray.push(newMovie);
+  saveDataLS();
+
+  //   UI
+
+  let div = document.createElement("div");
+
+  div.id = newMovie.id;
+
+  div.className = `col-md-3 mb-3`;
+
+  div.innerHTML = `
+         <div class="card movieCard" id="${newMovie.id}">
+
+                    <div class="card-header d-flex justify-content-between">
+                        <h4 class="m-0">${newMovie.original_title}</h4>
+                        <h5 class="m-0"><span class="badge ${setRating(newMovie.vote_average)}">${newMovie.vote_average}</span></h5>
+                    </div>
+
+                    <div class="card-body py-0">
+                        <figure class="m-0">
+                            <img src="https://image.tmdb.org/t/p/w500${
+                              newMovie.poster_path || newMovie.backdrop_path
+                            }" alt="${newMovie.original_title}">
+                            <figcaption>
+                                <h4 class="m-0">${newMovie.original_title}</h4>
+                                <p>${newMovie.overview}</p>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="card-footer d-flex justify-content-between">
+                        <button class="btn btn-sm net-pri-btn">Edit</button>
+                        <button class="btn btn-sm net-sec-btn">Remove</button>
+                    </div>
+                </div>
+  `;
+  movieContainer.prepend(div);
+  showhideMovieModal();
+  form.reset();
 }
 
 showHideMovieModalBtn.addEventListener("click", showhideMovieModal);
 movieModalCloseIcon.addEventListener("click", showhideMovieModal);
 movieModalCloseBtn.addEventListener("click", showhideMovieModal);
 backdrop.addEventListener("click", showhideMovieModal);
+form.addEventListener("submit", onMovieAdd);

@@ -156,8 +156,62 @@ function editMovie(ele) {
   movieDescription.value = editObj.overview;
   movieRating.value = editObj.vote_average;
 
-  submitBtn.classList.add("d-none")
-  updateBtn.classList.remove("d-none")
+  submitBtn.classList.add("d-none");
+  updateBtn.classList.remove("d-none");
+}
+
+// update Movie
+
+function onUpdateClick(event) {
+  let updateId = localStorage.getItem("editId");
+
+  let updatedObj = {
+    id: updateId,
+    original_title: movieName.value.trim(),
+    poster_path: movieImg.value.trim(),
+    overview: movieDescription.value.trim(),
+    vote_average: movieRating.value,
+  };
+
+  let getIndex = movieArray.findIndex((ele) => String(ele.id) === updateId);
+  if (getIndex === -1) return;
+
+  movieArray[getIndex] = updatedObj;
+  saveDataLS();
+
+  let col = document.getElementById(updateId).parentElement;
+
+  col.innerHTML = `
+       <div class="card movieCard" id="${updatedObj.id}">
+
+                    <div class="card-header d-flex justify-content-between">
+                        <h4 class="m-0">${updatedObj.original_title}</h4>
+                        <h5 class="m-0"><span class="badge ${setRating(updatedObj.vote_average)}">${updatedObj.vote_average}</span></h5>
+                    </div>
+
+                    <div class="card-body py-0">
+                        <figure class="m-0">
+                            <img src="https://image.tmdb.org/t/p/w500${
+                              updatedObj.poster_path || updatedObj.backdrop_path
+                            }" alt="${updatedObj.original_title}">
+                            <figcaption>
+                                <h4 class="m-0">${updatedObj.original_title}</h4>
+                                <p>${updatedObj.overview}</p>
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <div class="card-footer d-flex justify-content-between">
+                        <button onclick="editMovie(this)" class="btn btn-sm net-pri-btn">Edit</button>
+                        <button class="btn btn-sm net-sec-btn">Remove</button>
+                    </div>
+                </div>
+  `;
+
+  updateBtn.classList.add("d-none");
+  submitBtn.classList.remove("d-none");
+  showhideMovieModal();
+  form.reset();
 }
 
 showHideMovieModalBtn.addEventListener("click", showhideMovieModal);
@@ -165,3 +219,4 @@ movieModalCloseIcon.addEventListener("click", showhideMovieModal);
 movieModalCloseBtn.addEventListener("click", showhideMovieModal);
 backdrop.addEventListener("click", showhideMovieModal);
 form.addEventListener("submit", onMovieAdd);
+updateBtn.addEventListener("click", onUpdateClick);

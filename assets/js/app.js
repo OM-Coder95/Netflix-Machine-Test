@@ -16,13 +16,9 @@ const updateBtn = document.getElementById("updateBtn");
 
 // Database
 
-let movieArray = movieArray1;
+let jsonArr = localStorage.getItem("movieArray");
 
-localStorage.setItem("movieArray", JSON.stringify(movieArray));
-
-// let jsonArr = localStorage.getItem("movieArray");
-
-// let movieArray = jsonArr ? JSON.parse(jsonArr) : [];
+let movieArray = jsonArr ? JSON.parse(jsonArr) : [];
 
 // functions
 
